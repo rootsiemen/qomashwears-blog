@@ -4,7 +4,7 @@ sitemap.xml, robots.txt — from template.html + articles.json + content/."""
 import json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = "https://rootsiemen.github.io/velvet-edit"
+BASE = "https://rootsiemen.github.io/qomashwears-blog"
 tpl = open(os.path.join(ROOT, "template.html")).read()
 articles = json.load(open(os.path.join(ROOT, "articles.json")))
 
@@ -21,7 +21,7 @@ for a in articles:
     rel = "".join(f'<a href="{o["slug"]}.html">{o["title"]}</a>' for o in others)
     body = (f'<article class="post"><div class="cat">{a["category"]}</div>'
             f'<h1>{a["title"]}</h1>'
-            f'<div class="meta">The Velvet Edit · {a["date"]}</div>'
+            f'<div class="meta">Qomash Wears · {a["date"]}</div>'
             f'{frag}</article>'
             f'<div class="related"><h2>Keep Reading</h2>{rel}</div>')
     out = page(a["title"], a["description"], f'{BASE}/{a["slug"]}.html', body, "article")
@@ -41,22 +41,22 @@ index_body = ('<section class="hero"><h1>Fashion &amp; beauty,<br><em>made simpl
               f'<div class="wrap"><div class="grid">{cards}</div></div>')
 open(os.path.join(ROOT, "index.html"), "w").write(
     page("Fashion & Beauty Ideas for Real Women",
-         "The Velvet Edit — fall outfit ideas, date night looks, beginner makeup tutorials, beauty hacks and hairstyles for women over 40.",
+         "Qomash Wears — fall outfit ideas, date night looks, beginner makeup tutorials, beauty hacks and hairstyles for women over 40.",
          BASE + "/", index_body))
 print("page: index")
 
-about = ('<div class="page"><h1>About The Velvet Edit</h1>'
-         '<p>The Velvet Edit is a fashion and beauty magazine for real women — with a special love for style after 40 and 50. '
+about = ('<div class="page"><h1>About Qomash Wears</h1>'
+         '<p>Qomash Wears is a clothing brand — and this is its fashion and beauty magazine for real women, with a special love for style after 40 and 50. '
          'We publish outfit ideas that are actually wearable, makeup tutorials a beginner can follow in one read, and beauty hacks we have tested instead of just reposted.</p>'
          '<p>No 40-step routines, no impossible standards. Just ideas that make getting dressed and getting ready the easiest part of your day.</p>'
          '<p>Some links on this site are affiliate links, which means we may earn a small commission if you buy through them — at no extra cost to you. It helps keep the magazine free.</p></div>')
 open(os.path.join(ROOT, "about.html"), "w").write(
-    page("About", "About The Velvet Edit — a fashion and beauty magazine for real women.", BASE + "/about.html", about))
+    page("About", "About Qomash Wears — a clothing brand's fashion and beauty magazine for real women.", BASE + "/about.html", about))
 print("page: about")
 
 privacy = ('<div class="page"><h1>Privacy Policy</h1>'
            '<p>Last updated: December 1, 2026.</p>'
-           '<p>The Velvet Edit is a static website. We do not operate user accounts and we do not collect names, emails or payment details through this site.</p>'
+           '<p>The Qomash Wears magazine is a static website. We do not operate user accounts and we do not collect names, emails or payment details through this site.</p>'
            '<h2 style="font-family:\'Playfair Display\',serif;margin:20px 0 8px">Analytics &amp; cookies</h2>'
            '<p>We may use privacy-respecting analytics to understand which articles readers enjoy. Advertising and affiliate partners (such as Amazon) may use cookies to measure referrals and show relevant ads, governed by their own privacy policies.</p>'
            '<h2 style="font-family:\'Playfair Display\',serif;margin:20px 0 8px">Affiliate links</h2>'
@@ -64,7 +64,7 @@ privacy = ('<div class="page"><h1>Privacy Policy</h1>'
            '<h2 style="font-family:\'Playfair Display\',serif;margin:20px 0 8px">Contact</h2>'
            '<p>Questions about this policy can be sent via the About page.</p></div>')
 open(os.path.join(ROOT, "privacy.html"), "w").write(
-    page("Privacy Policy", "Privacy policy for The Velvet Edit.", BASE + "/privacy.html", privacy))
+    page("Privacy Policy", "Privacy policy for Qomash Wears.", BASE + "/privacy.html", privacy))
 print("page: privacy")
 
 urls = ["/", "/about.html", "/privacy.html"] + [f'/{a["slug"]}.html' for a in articles]
