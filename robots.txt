@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rootsiemen.github.io/velvet-edit/sitemap.xml
